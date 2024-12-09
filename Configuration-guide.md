@@ -27,10 +27,10 @@ All of the options are documented below.
 - `hint_width_padding`: The width of a hint is set automatically to fit the characters in a hint. If you want to add extra padding so that the edges of a hint are not touching the characters in the hint, this option lets you do that.
 - `hint_font_size`: The size of the font for the hints. A combination of this option and the `hint_height` let you customize the size of the hint.
 - `hint_font_face`: The font face for the hint. You can use this option to set a custom font
-- `hint_font_background_r`: The amount of red the font color has (0-1).
-- `hint_font_background_g`: The amount of green the font color has (0-1).
-- `hint_font_background_b`: The amount of blue the font color has (0-1).
-- `hint_font_background_a`: The alpha/transparent amount to use for the font (0-1).
+- `hint_font_r`: The amount of red the font color has (0-1).
+- `hint_font_g`: The amount of green the font color has (0-1).
+- `hint_font_b`: The amount of blue the font color has (0-1).
+- `hint_font_a`: The alpha/transparent amount to use for the font (0-1).
 - `hint_background_r`: The amount of red the background color of a hint has (0-1).
 - `hint_background_g`: The amount of green the background color of a hint has (0-1).
 - `hint_background_b`: The amount of blue the background color of a hint has (0-1).
