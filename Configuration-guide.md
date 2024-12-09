@@ -50,13 +50,13 @@ The order matters here and the alphabet you choose must follow the following rul
 
 For your sanity, any invalid characters will be removed for you automatically, but if you don't see them in hints; this is why.
 
-The way this works is that the first (left-most) characters will be used to create hints first. As such, this means that those left-most characters will be used to create hints first. You can use this to your advantage by making sure the characters you want to type the most are in those left-most positions.
+By grouping characters in a specific way, you can make hints that are made up of a specific group of characters more often. You can use this to your advantage by making sure the characters you want to type the most are in those left-most positions (as hints are created from the alphabet from left to right).
 
-With the default setting this means that the keys on the left half of the keyboard come first prioritizing the home row. The reasoning for that is as follows:
+With the default setting, this means that the keys on the left half of the keyboard come first prioritizing the home row. To help you create your own alphabets, below is the breakdown of how the default alphabet is structured:
 
 - left home row: asdfg
-- then above the left homerow: qwert
-- then below the left homerow: zxcvb
-- now we do the right homerow: hjkl
-- then above the right homerow: yiuiop
-- and finally, below the right homerow: nm
+- then above the left home row: qwert
+- then below the left home row: zxcvb
+- now we do the right home row: hjkl
+- then above the right home row: yiuiop
+- and finally, below the right home row: nm
