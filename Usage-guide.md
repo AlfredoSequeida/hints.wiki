@@ -1,5 +1,8 @@
 This page will tell you everything you need to know about using hints.
 
+# Stop showing hints
+To stop showing hints at any time, press the <kbd>ESC</kbd> key.
+
 # Multiple clicks
 To click on an element in an application more than once, you can type in the number of clicks you want to perform at any time while typing a hint. Assuming the hint is <kbd>j</kbd><kbd>k</kbd>, that might look something like:
 - <kbd>2</kbd><kbd>j</kbd><kbd>k</kbd>, this will double click on an element with the hint <kbd>j</kbd><kbd>k</kbd>.
