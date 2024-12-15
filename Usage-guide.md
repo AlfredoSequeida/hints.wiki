@@ -23,7 +23,10 @@ Sometimes you might want to hover over a GUI element in an application without c
 # Dragging
 Some applications might require more complex mouse movements like dragging. This is a three step process:
 - First you need to select an element by telling hints to grab it (after showing the hints on screen in hint mode), this is like holding the left mouse button. This can be achieved by using the `grab_modifier` (<kbd>Alt</kbd> by default).
-- Then you can move the element by using the `mouse_move[left/right/up/down]` keys (<kbd>h</kbd>,<kbd>l</kbd>,<kbd>k</kbd>,<kbd>j</kbd> by default respectively).
+- Then you can move the element by using the `mouse_move_[left/right/up/down]` keys (<kbd>h</kbd>,<kbd>l</kbd>,<kbd>k</kbd>,<kbd>j</kbd> by default respectively).
 - Finally, you can release the element by using the `exit_key`(<kbd>Esc</kbd>) by default.
 
-Note, all o
+Note, all modifiers mentioned above can be configured. See the Configuration section of this wiki for more information.
+
+# Scrolling
+Hints has a scroll mode for scrolling. First you will need to start hints in config mode `hints --mode scroll`. You can bind a key to this in your Desktop Environment / Window Manger to call it on command. Then you can scroll by using the `mouse_scroll_[left/right/up/down]` keys (<kbd>h</kbd>,<kbd>l</kbd>,<kbd>k</kbd>,<kbd>j</kbd> by default respectively).
