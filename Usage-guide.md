@@ -29,4 +29,4 @@ Some applications might require more complex mouse movements like dragging. This
 Note, all modifiers mentioned above can be configured. See the Configuration section of this wiki for more information.
 
 # Scrolling
-Hints has a scroll mode for scrolling. First you will need to start hints in config mode `hints --mode scroll`. You can bind a key to this in your Desktop Environment / Window Manger to call it on command. Then you can scroll by using the `mouse_scroll_[left/right/up/down]` keys (<kbd>h</kbd>,<kbd>l</kbd>,<kbd>k</kbd>,<kbd>j</kbd> by default respectively).
+Hints has a scroll mode for scrolling. First you will need to start hints in config mode `hints --mode scroll`. You can bind a key to this in your Desktop Environment / Window Manger to start hint mode on demand. Then you can scroll by using the `mouse_scroll_[left/right/up/down]` keys (<kbd>h</kbd>,<kbd>l</kbd>,<kbd>k</kbd>,<kbd>j</kbd> by default respectively).
