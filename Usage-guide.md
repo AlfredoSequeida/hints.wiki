@@ -7,7 +7,7 @@ To stop showing hints at any time, press the <kbd>ESC</kbd> key.
 To click on an element in an application more than once, you can type in the number of clicks you want to perform at any time while typing a hint. Assuming the hint is <kbd>j</kbd><kbd>k</kbd>, that might look something like:
 - <kbd>2</kbd><kbd>j</kbd><kbd>k</kbd>, this will double click on an element with the hint <kbd>j</kbd><kbd>k</kbd>.
 - <kbd>j</kbd><kbd>2</kbd><kbd>k</kbd>, this will also double click on an element, but this gives you the ability to decide to send a number of clicks at any time while tipping in the hint.
-- <kbd>10</kbd><kbd>j</kbd><kbd>k</kbd>, as you would expect, this will send 10 clicks.
+- <kbd>1</kbd><kbd>0</kbd><kbd>j</kbd><kbd>k</kbd>, as you would expect, this will send 10 clicks.
 
 # Right clicks
 By default, typing in a hint will send a <kbd>LEFT</kbd> mouse click. However, you might want to send a <kbd>RIGHT</kbd> click instead. To do this, use the <kbd>SHIFT</kbd> modifier at any time while typing in a hint. This is the same as typing a capital letter. For example:
