@@ -192,25 +192,20 @@ The Atspi backend can be configured to only gather hints for a specific combinat
 ```
 
 ## How Do I set rules on a per-application basis?
+The hope is that the defaults give you good hint coverage so that you don't get too many unnecessary hints while still getting the hints that are relevant for GUI interactions. However, not all applications are built the same and sometimes you might want to change the rules for a specific application. To do this, edit your config file adding an entry for the application you cant to edit. 
 
-
-
+For example, lets say you notice that you are not getting hints for some specific elements in `discord`. A good place to start might be to just remove all rules for `discord` specifically:
 ```json
 {
   "backends": {
     "atspi": {
       "match_rules": {
-        "default": {
+        "discord": {
           "states": [],
           "states_match_type": 1,
           "attributes": {},
           "attributes_match_type": 1,
           "roles": [],
-          "match_type": 1,
-          "attributes": {},
-          "attributes_match_type": 1,
-          "roles": [
-          ],
           "roles_match_type": 1
         }
       }
@@ -218,8 +213,7 @@ The Atspi backend can be configured to only gather hints for a specific combinat
   }
 }
 ```
-
-Notice how there are not states, roles, or attributes set and all match types are set to 1, which is represents [ATSPI_Collection_MATCH_ALL](https://docs.gtk.org/atspi2/enum.CollectionMatchType.html#all). This will show hints for all possible elements (which might be too many depending on the application and could get overwhelming).
+Notice how the `discord` application name [(see here to find out what the application name is)](#How-do-I-know-what-states/roles/attributes-to-use?) is mentioned and there are no states, roles, or attributes set and all match types are set to 1, which is represents [ATSPI_Collection_MATCH_ALL](https://docs.gtk.org/atspi2/enum.CollectionMatchType.html#all). This will show hints for all possible elements (which might be too many depending on the application and could get overwhelming).
 
 You can then start adding states, roles, or attributes depending on what elements you want hints to exist for. 
 
