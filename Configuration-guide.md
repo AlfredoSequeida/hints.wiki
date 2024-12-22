@@ -178,7 +178,7 @@ The Atspi backend can be configured to only gather hints for a specific combinat
           "attributes": {"tag": "h1"},
           "attributes_match_type": 3,
           "roles": [],
-          match_type": 1,
+          "match_type": 1,
           "attributes": {},
           "attributes_match_type": 1,
           "roles": [
