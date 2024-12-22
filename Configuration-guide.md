@@ -15,6 +15,10 @@ To edit the style of a hint, edit the `hints` object. For example:
     "hint_font_g": 0,
     "hint_font_b": 0,
     "hint_font_a": 1,
+    "hint_pressed_font_r": 0.5,
+    "hint_pressed_font_g": 0.5,
+    "hint_pressed_font_b": 0.2,
+    "hint_pressed_font_a": 1,
     "hint_upercase": true,
     "hint_background_r": 1,
     "hint_background_g": 1,
@@ -32,6 +36,10 @@ All of the options are documented below.
 - `hint_font_g`: The amount of green the font color has (0-1).
 - `hint_font_b`: The amount of blue the font color has (0-1).
 - `hint_font_a`: The alpha/transparent amount to use for the font (0-1).
+- `hint_pressed_font_r`: The amount of red the font color has for every letter pressed in a hit (0-1).
+- `hint_pressed_font_g`: The amount of green the font color has every letter pressed in a hit (0-1).
+- `hint_pressed_font_b`: The amount of blue the font color has every letter pressed in a hit (0-1).
+- `hint_pressed_font_a`: The alpha/transparent amount to use for the font every letter pressed in a hit (0-1). Note that because pressed letters are written over the original hint, anything less than 1, will also show the original hint underneath. 
 - `hint_upercase`: If the hints text should be uppercase or not.
 - `hint_background_r`: The amount of red the background color of a hint has (0-1).
 - `hint_background_g`: The amount of green the background color of a hint has (0-1).
