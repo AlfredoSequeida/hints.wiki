@@ -1,4 +1,4 @@
-Hints comes with sensible defaults, meaning you don't have to configure anything to start using it, but gives you the ability to customize as you wish. The values shown in these configuration options are also the default values. 
+Hints comes with sensible defaults, meaning you don't have to configure anything to start using it, but gives you the ability to customize as you wish. The values shown in these configuration options are also the default values. The full default config can be found [here](https://github.com/AlfredoSequeida/hints/blob/main/hints/constants.py) assigned to the `DEFAULT_CONFIG` variable. 
 
 To configure hints create a file in `/home/$USER/.config/hints/config.json`. This file follows JSON syntax.
 
@@ -113,3 +113,101 @@ The modifier values are available [here](https://docs.gtk.org/gdk3/flags.Modifie
 - `exit_key`: The key used to quit hints. This stops showing hints/moving the mouse/scrolling/etc. The default value is the <kbd>ESC</kbd> key.
 - `hover_modifier`: The modifier to use for hovering on a hint (without clicking). The default value is the <kbd>Ctrl</kbd> key.
 - `grab_modifier`: The modifier to use for grabbing an element on a hint. After the element has been grabbed, it can be moved with the values for `mouse_move_[left/right/up/down]`. See the [Mouse](#Mouse) configuration for more information. The default value is the <kbd>Alt</kbd> key.
+
+# Atspi Backend
+```json
+{
+  "backends": {
+    "atspi": {
+      "match_rules": {
+        "default": {
+          "states": [
+            24,
+            25,
+            30
+          ],
+          "states_match_type": 1,
+          "attributes": {},
+          "attributes_match_type": 1,
+          "roles": [
+            39,
+            85,
+            25,
+            23,
+            34,
+            63,
+            31,
+            38,
+            121,
+            49,
+            55,
+            116,
+            83,
+            73,
+            123,
+            110,
+            20,
+            122
+          ],
+          "roles_match_type": 3
+        }
+      }
+    }
+  }
+}
+```
+
+The Atspi backend can be configured to only gather hints for a specific combination of States and Roles. These values must be entered in their constant form (as numbers). Here is where you can find those values:
+
+- [States](https://docs.gtk.org/atspi2/enum.StateType.html)
+- [Roles](https://docs.gtk.org/atspi2/enum.Role.html)
+- [MatchTypes](https://docs.gtk.org/atspi2/enum.CollectionMatchType.html)
+- Attributes are objects with key value pair mappings. For example, if the application you are configuring is a web application, an element might have html attributes, so you could for example exclude h1 elements:
+```json
+{
+  "backends": {
+    "atspi": {
+      "match_rules": {
+        "default": {
+          "states": [
+            24,
+            25,
+            30
+          ],
+          "states_match_type": 1,
+          "attributes": {"tag": "h1"},
+          "attributes_match_type": 3,
+          "roles": []
+          match_type": 1,
+          "attributes": {},
+          "attributes_match_type": 1,
+          "roles": [
+          ],
+          "roles_match_type": 1
+        }
+      }
+    }
+  }
+}
+```
+
+Notice how there are not states, roles, or attributes set and all match types are set to 1, which is represents [ATSPI_Collection_MATCH_ALL](https://docs.gtk.org/atspi2/enum.CollectionMatchType.html#all). This will show hints for all possible elements (which might be too many depending on the application and could get overwhelming).
+
+You can then start adding states, roles, or attributes depending on what elements you want hints to exist for. 
+
+### How do I know what states/roles/attributes to use?
+Hints comes with a way to see what states/roles are available if you launch the application from a terminal with the `-v` flag like this `sleep 1; hints -v`. Notice the `sleep 1`. This allows you to wait for 1 second after running the command to switch to the window you want to see information for. You will see something like this (starting from the top of the output):
+
+```
+2024-12-21 22:57:54,987 - hints.backends.accessibility - DEBUG - Gathering hints for 'discord'
+2024-12-21 22:57:54,989 - hints.backends.accessibility - DEBUG - Accessible element matched name: , id: 481, text: [document web | ]
+2024-12-21 22:57:54,989 - hints.backends.accessibility - DEBUG - role: <enum ATSPI_ROLE_DOCUMENT_WEB of type Atspi.Role>
+2024-12-21 22:57:54,989 - hints.backends.accessibility - DEBUG - states: [<enum ATSPI_STATE_ENABLED of type Atspi.StateType>, <enum ATSPI_STATE_FOCUSABLE of type Atspi.StateType>, <enum ATSPI_STATE_SENSITIVE of type Atspi.StateType>, <enum ATSPI_STATE_SHOWING of type Atspi.StateType>, <enum ATSPI_STATE_VISIBLE of type Atspi.StateType>]
+```
+
+Notice the name of the application in the first line of the output (`discord` in this case). This name must match the name used when creating the rule in your JSON config file.
+
+This feature is mean more for a quick glance at what is happening. For more complicated applications, install[accerciser](https://help.gnome.org/users/accerciser/stable/introduction.html.en). Accerciser gives you a view in to the accessbile elements of an applications showing you a nice tree view of the entire application with State, Role, and attribute information. 
+
+### How do I change the rules for all applications?
+To change the rules for all applications override the `default` match rule in your config. This allows you to set your own rules or none at all if that's what you prefer. 
