@@ -191,6 +191,34 @@ The Atspi backend can be configured to only gather hints for a specific combinat
 }
 ```
 
+## How Do I set rules on a per-application basis?
+
+
+
+```json
+{
+  "backends": {
+    "atspi": {
+      "match_rules": {
+        "default": {
+          "states": [],
+          "states_match_type": 1,
+          "attributes": {},
+          "attributes_match_type": 1,
+          "roles": [],
+          "match_type": 1,
+          "attributes": {},
+          "attributes_match_type": 1,
+          "roles": [
+          ],
+          "roles_match_type": 1
+        }
+      }
+    }
+  }
+}
+```
+
 Notice how there are not states, roles, or attributes set and all match types are set to 1, which is represents [ATSPI_Collection_MATCH_ALL](https://docs.gtk.org/atspi2/enum.CollectionMatchType.html#all). This will show hints for all possible elements (which might be too many depending on the application and could get overwhelming).
 
 You can then start adding states, roles, or attributes depending on what elements you want hints to exist for. 
