@@ -207,7 +207,7 @@ Hints comes with a way to see what states/roles are available if you launch the 
 
 Notice the name of the application in the first line of the output (`discord` in this case). This name must match the name used when creating the rule in your JSON config file.
 
-This feature is meant for a quick glance at what is happening. For more complicated applications/configurations, install[accerciser](https://help.gnome.org/users/accerciser/stable/introduction.html.en). Accerciser gives you a view in to the accessible elements of an applications showing you a nice tree view of the entire application with State, Role, and attribute information. 
+This feature is meant for a quick glance at what is happening. For more complicated applications/configurations, install [accerciser](https://help.gnome.org/users/accerciser/stable/introduction.html.en). Accerciser gives you a view in to the accessible elements of an applications showing you a nice tree view of the entire application with State, Role, and attribute information. 
 
 ### How do I change the rules for all applications?
 To change the rules for all applications override the `default` match rule in your config. This allows you to set your own rules or none at all if that's what you prefer. 
