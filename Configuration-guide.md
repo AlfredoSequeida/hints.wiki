@@ -133,14 +133,14 @@ Hints uses different backends to gather hints for GUI elements (buttons, text, i
 }
 ```
 
-To enable a backend, you can add it to the `enable` array under `backends`. The order matters here. The left most backends in the array will be used first. If that backend does not yield any results, the following backend will be used until all backends have been exhausted. If you want to see which backend is being used, you can run hints in a shell like `sleep 1; hints -v`. The sleep will allow you time to move to the window you want to draw hints for. In the debug statements you can see what the current backend being used is:
+To enable a backend, you can add it to the `enable` array under `backends`. The order matters here. The left most backend in the array will be used first. If that backend does not yield any results, the following backend will be used until all backends have been exhausted. If you want to see which backend is being used, you can run hints in a shell like `sleep 1; hints -v`. The sleep will allow you time to move to the window you want to draw hints for. In the debug statements you can see what the current backend being used is:
 
 ```
 2024-12-26 22:41:20,313 - hints.hints - DEBUG - Attempting to get accessible children using the 'atspi' backend.
 ```
 
 Below are descriptions of how the backends work:
-- `atspi` - Uses [Atpi](https://docs.gtk.org/atspi2) to gather accessible elements using assistive technology functionality.
+- `atspi` - Uses [Atspi](https://docs.gtk.org/atspi2) to gather accessible elements using assistive technology functionality.
 - `opencv` - Uses [OpenCV](https://opencv.org) to screenshot the active window and uses computer vision to find elements. Note that unlike the atspi backend, opencv cannot filter out what it gathers. As such this should be used as a fallback backend towards the end of the array.
 
 ## Atspi Backend
