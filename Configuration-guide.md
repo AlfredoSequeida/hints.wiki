@@ -264,3 +264,37 @@ This feature is meant for a quick glance at what is happening. For more complica
 
 #### How do I change the rules for all applications?
 To change the rules for all applications override the `default` match rule in your config. This allows you to set your own rules or none at all if that's what you prefer. 
+
+## OpenCV Backend
+The opencv backend works best for dark themes as this helps differentiate the background from GUI elements. Because of this, you can invert the colors on the screenshots the opencv backend takes if you use a light theme.
+
+This can be done for all applications (the default is `false` for all applications):
+
+```json
+{
+  "backends": {
+    "opencv": {
+      "application_rules": {
+        "default": { "invert_screenshot_colors": true },
+      }
+    }
+  }
+}
+```
+
+or on a per application basis:
+
+```json
+{
+  "backends": {
+    "opencv": {
+      "application_rules": {
+        "org.gnome.Nautilus": { "invert_screenshot_colors": true },
+        "baobab": { "invert_screenshot_colors": true }
+      }
+    }
+  }
+}
+```
+
+[(see here to find out what the application name is)](#how-do-i-know-what-statesrolesattributes-to-use)
