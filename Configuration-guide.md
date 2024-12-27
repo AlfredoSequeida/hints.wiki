@@ -122,7 +122,28 @@ The modifier values are available [here](https://docs.gtk.org/gdk3/flags.Modifie
 - `hover_modifier`: The modifier to use for hovering on a hint (without clicking). The default value is the <kbd>Ctrl</kbd> key.
 - `grab_modifier`: The modifier to use for grabbing an element on a hint. After the element has been grabbed, it can be moved with the values for `mouse_move_[left/right/up/down]`. See the [Mouse](#Mouse) configuration for more information. The default value is the <kbd>Alt</kbd> key.
 
-# Atspi Backend
+# Backends
+Hints uses different backends to gather hints for GUI elements (buttons, text, images ,etc).
+
+```json
+{
+    "backends": {
+        "enable": ["atspi", "opencv"],
+    }
+}
+```
+
+To enable a backend, you can add it to the `enable` array under `backends`. The order matters here. The left most backends in the array will be used first. If that backend does not yield any results, the following backend will be used until all backends have been exhausted. If you want to see which backend is being used, you can run hints in a shell like `sleep 1; hints -v`. The sleep will allow you time to move to the window you want to draw hints for. In the debug statements you can see what the current backend being used is:
+
+```
+2024-12-26 22:41:20,313 - hints.hints - DEBUG - Attempting to get accessible children using the 'atspi' backend.
+```
+
+Below are descriptions of how the backends work:
+- `atspi` - Uses [Atpi](https://docs.gtk.org/atspi2) to gather accessible elements using assistive technology functionality.
+- `opencv` - Uses [OpenCV](https://opencv.org) to screenshot the active window and uses computer vision to find elements. Note that unlike the atspi backend, opencv cannot filter out what it gathers. As such this should be used as a fallback backend towards the end of the array.
+
+## Atspi Backend
 ```json
 {
   "backends": {
@@ -199,7 +220,7 @@ The Atspi backend can be configured to only gather hints for a specific combinat
 }
 ```
 
-## How Do I set rules on a per-application basis?
+### How Do I set rules on a per-application basis?
 The hope is that the defaults give you good hint coverage so that you don't get too many unnecessary hints while still getting the hints that are relevant for GUI interactions. However, not all applications are built the same and sometimes you might want to change the rules for a specific application. To do this, edit your config file; adding an entry for the application you want to add a rule for. 
 
 For example, lets say you notice that you are not getting hints for some specific elements in `discord`. A good place to start might be to just remove all rules for `discord` specifically:
@@ -226,18 +247,20 @@ Notice how the `discord` application name [(see here to find out what the applic
 You can then start adding states, roles, or attributes depending on what elements you want hints to exist for. 
 
 ### How do I know what states/roles/attributes to use?
-Hints comes with a way to see what states/roles are available if you launch the application from a terminal with the `-v` flag like this `sleep 1; hints -v`. Notice the `sleep 1`. This allows you to wait for 1 second after running the command to switch to the window you want to see information for. You will see something like this (starting from the top of the output):
+Hints comes with a way to see what states/roles are available if you launch the application from a terminal with the `-v` flag like this `sleep 1; hints -v`. Notice the `sleep 1`. This allows you to wait for 1 second after running the command to switch to the window you want to see information for. You will see something like this (starting from the bottom of the output):
 
 ```
-2024-12-21 22:57:54,987 - hints.backends.accessibility - DEBUG - Gathering hints for 'discord'
-2024-12-21 22:57:54,989 - hints.backends.accessibility - DEBUG - Accessible element matched name: , id: 481, text: [document web | ]
-2024-12-21 22:57:54,989 - hints.backends.accessibility - DEBUG - role: <enum ATSPI_ROLE_DOCUMENT_WEB of type Atspi.Role>
-2024-12-21 22:57:54,989 - hints.backends.accessibility - DEBUG - states: [<enum ATSPI_STATE_ENABLED of type Atspi.StateType>, <enum ATSPI_STATE_FOCUSABLE of type Atspi.StateType>, <enum ATSPI_STATE_SENSITIVE of type Atspi.StateType>, <enum ATSPI_STATE_SHOWING of type Atspi.StateType>, <enum ATSPI_STATE_VISIBLE of type Atspi.StateType>]
+2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - Accessible element matched. Name: , ID: 156
+2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - role: <enum ATSPI_ROLE_CANVAS of type Atspi.Role>
+2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - states: [<enum ATSPI_STATE_ENABLED of type Atspi.StateType>, <enum ATSPI_STATE_SENSITIVE of type Atspi.StateType>, <enum ATSPI_STATE_SHOWING of type Atspi.StateType>, <enum ATSPI_STATE_VISIBLE of type Atspi.StateType>]
+2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - Finished gathering hints for 'discord'. Toolkit: Chromium v:1.0
+2024-12-26 22:53:32,789 - hints.hints - DEBUG - Gathering hints took 0.057098 seconds
+2024-12-26 22:53:32,789 - hints.hints - DEBUG - Gathered 12 hints
 ```
 
-Notice the name of the application in the first line of the output (`discord` in this case). This name must match the name used when creating the rule in your JSON config file.
+Notice the name of the application in the third line from the bottom (`discord` in this case). This name must match the name used when creating the rule in your JSON config file.
 
 This feature is meant for a quick glance at what is happening. For more complicated applications/configurations, install [accerciser](https://help.gnome.org/users/accerciser/stable/introduction.html.en). Accerciser gives you a view into the accessible elements of an applications showing you a nice tree view of the entire application with State, Role, and attribute information. 
 
-### How do I change the rules for all applications?
+#### How do I change the rules for all applications?
 To change the rules for all applications override the `default` match rule in your config. This allows you to set your own rules or none at all if that's what you prefer. 
