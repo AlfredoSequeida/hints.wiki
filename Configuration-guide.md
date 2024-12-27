@@ -148,7 +148,7 @@ Below are descriptions of how the backends work:
 {
   "backends": {
     "atspi": {
-      "match_rules": {
+      "application_rules": {
         "default": {
           "states": [
             24,
@@ -196,7 +196,7 @@ The Atspi backend can be configured to only gather hints for a specific combinat
 {
   "backends": {
     "atspi": {
-      "match_rules": {
+      "application_rules": {
         "default": {
           "states": [
             24,
@@ -228,7 +228,7 @@ For example, lets say you notice that you are not getting hints for some specifi
 {
   "backends": {
     "atspi": {
-      "match_rules": {
+      "application_rules": {
         "discord": {
           "states": [],
           "states_match_type": 1,
