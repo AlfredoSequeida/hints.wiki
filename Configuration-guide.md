@@ -220,6 +220,25 @@ The Atspi backend can be configured to only gather hints for a specific combinat
 }
 ```
 
+## Scale factor:
+If you are using a custom scale factor within the application or have a [HiDPI](https://wiki.archlinux.org/title/HiDPI) display with a dpi value that is not the default, you can set the scale factor.
+
+```json
+{
+    "backends": {
+        "atspi": {
+            "application_rules": {
+                "default": {
+                    "scale_factor": 1,
+                },
+            },
+        },
+    }
+}
+```
+
+So if your dpi or scale factor is doubled, you can set scale_factor to 2.
+
 ### How Do I set rules on a per-application basis?
 The hope is that the defaults give you good hint coverage so that you don't get too many unnecessary hints while still getting the hints that are relevant for GUI interactions. However, not all applications are built the same and sometimes you might want to change the rules for a specific application. To do this, edit your config file; adding an entry for the application you want to add a rule for. 
 
