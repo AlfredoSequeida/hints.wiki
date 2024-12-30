@@ -220,6 +220,22 @@ The Atspi backend can be configured to only gather hints for a specific combinat
 }
 ```
 
+### How do I know what states/roles/attributes to use?
+Hints comes with a way to see what states/roles are available if you launch the application from a terminal with the `-v` flag like this `sleep 1; hints -v`. Notice the `sleep 1`. This allows you to wait for 1 second after running the command to switch to the window you want to see information for. You will see something like this (starting from the bottom of the output):
+
+```
+2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - Accessible element matched. Name: , ID: 156
+2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - role: <enum ATSPI_ROLE_CANVAS of type Atspi.Role>
+2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - states: [<enum ATSPI_STATE_ENABLED of type Atspi.StateType>, <enum ATSPI_STATE_SENSITIVE of type Atspi.StateType>, <enum ATSPI_STATE_SHOWING of type Atspi.StateType>, <enum ATSPI_STATE_VISIBLE of type Atspi.StateType>]
+2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - Finished gathering hints for 'discord'. Toolkit: Chromium v:1.0
+2024-12-26 22:53:32,789 - hints.hints - DEBUG - Gathering hints took 0.057098 seconds
+2024-12-26 22:53:32,789 - hints.hints - DEBUG - Gathered 12 hints
+```
+
+Notice the name of the application in the third line from the bottom (`discord` in this case). This name must match the name used when creating the rule in your JSON config file.
+
+This feature is meant for a quick glance at what is happening. For more complicated applications/configurations, install [accerciser](https://help.gnome.org/users/accerciser/stable/introduction.html.en). Accerciser gives you a view into the accessible elements of an applications showing you a nice tree view of the entire application with State, Role, and attribute information. 
+
 ### Scale factor:
 If you are using a custom scale factor within the application or have a [HiDPI](https://wiki.archlinux.org/title/HiDPI) display with a dpi value that is not the default, you can set the scale factor.
 
@@ -276,24 +292,8 @@ Notice how the `discord` application name [(see here to find out what the applic
 
 You can then start adding states, roles, or attributes depending on what elements you want hints to exist for. 
 
-### How do I know what states/roles/attributes to use?
-Hints comes with a way to see what states/roles are available if you launch the application from a terminal with the `-v` flag like this `sleep 1; hints -v`. Notice the `sleep 1`. This allows you to wait for 1 second after running the command to switch to the window you want to see information for. You will see something like this (starting from the bottom of the output):
-
-```
-2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - Accessible element matched. Name: , ID: 156
-2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - role: <enum ATSPI_ROLE_CANVAS of type Atspi.Role>
-2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - states: [<enum ATSPI_STATE_ENABLED of type Atspi.StateType>, <enum ATSPI_STATE_SENSITIVE of type Atspi.StateType>, <enum ATSPI_STATE_SHOWING of type Atspi.StateType>, <enum ATSPI_STATE_VISIBLE of type Atspi.StateType>]
-2024-12-26 22:53:32,789 - hints.backends.atspi - DEBUG - Finished gathering hints for 'discord'. Toolkit: Chromium v:1.0
-2024-12-26 22:53:32,789 - hints.hints - DEBUG - Gathering hints took 0.057098 seconds
-2024-12-26 22:53:32,789 - hints.hints - DEBUG - Gathered 12 hints
-```
-
-Notice the name of the application in the third line from the bottom (`discord` in this case). This name must match the name used when creating the rule in your JSON config file.
-
-This feature is meant for a quick glance at what is happening. For more complicated applications/configurations, install [accerciser](https://help.gnome.org/users/accerciser/stable/introduction.html.en). Accerciser gives you a view into the accessible elements of an applications showing you a nice tree view of the entire application with State, Role, and attribute information. 
-
-#### How do I change the rules for all applications?
-To change the rules for all applications override the `default` match rule in your config. This allows you to set your own rules or none at all if that's what you prefer. 
+## How do I change the rules for all applications?
+To change the rules for all applications override the `default` match rule in your config for the backend you want to change the defaults for. This allows you to set your own rules or none at all if that's what you prefer. 
 
 ## OpenCV Backend
 The opencv backend works best for dark themes as this helps differentiate the background from GUI elements. Because of this, you can invert the colors on the screenshots the opencv backend takes if you use a light theme.
