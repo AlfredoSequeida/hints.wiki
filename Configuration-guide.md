@@ -220,7 +220,7 @@ The Atspi backend can be configured to only gather hints for a specific combinat
 }
 ```
 
-## Scale factor:
+### Scale factor:
 If you are using a custom scale factor within the application or have a [HiDPI](https://wiki.archlinux.org/title/HiDPI) display with a dpi value that is not the default, you can set the scale factor.
 
 ```json
@@ -233,16 +233,17 @@ If you are using a custom scale factor within the application or have a [HiDPI](
                 },
             },
         },
-    }
+    },
 }
 ```
 
 So if your dpi or scale factor is doubled, you can set scale_factor to 2.
 
-### How Do I set rules on a per-application basis?
+## How Do I set rules on a per-application basis?
 The hope is that the defaults give you good hint coverage so that you don't get too many unnecessary hints while still getting the hints that are relevant for GUI interactions. However, not all applications are built the same and sometimes you might want to change the rules for a specific application. To do this, edit your config file; adding an entry for the application you want to add a rule for. 
 
-For example, lets say you notice that you are not getting hints for some specific elements in `discord`. A good place to start might be to just remove all rules for `discord` specifically:
+For example, lets say you notice that you are not getting hints for some specific elements in `discord`. A good place to start might be to just remove all rules for `discord` specifically: 
+
 ```json
 {
   "backends": {
@@ -257,10 +258,20 @@ For example, lets say you notice that you are not getting hints for some specifi
           "roles_match_type": 1
         }
       }
-    }
+    },
+    "opencv": {
+        "application_rules": {
+            "nheko": {
+                "invert_screenshot_colors": true,
+            }
+        }
+    },
   }
 }
 ```
+
+Note: You can also set application rules for other backends like the openvc backend as shown above. 
+
 Notice how the `discord` application name [(see here to find out what the application name is)](#how-do-i-know-what-statesrolesattributes-to-use) is mentioned and there are no states, roles, or attributes set and all match types are set to 1, which is represents [ATSPI_Collection_MATCH_ALL](https://docs.gtk.org/atspi2/enum.CollectionMatchType.html#all). This will show hints for all possible elements (which might be too many depending on the application and could get overwhelming).
 
 You can then start adding states, roles, or attributes depending on what elements you want hints to exist for. 
