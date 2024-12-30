@@ -140,8 +140,8 @@ To enable a backend, you can add it to the `enable` array under `backends`. The 
 ```
 
 Below are descriptions of how the backends work:
-- `atspi` - Uses [Atspi](https://docs.gtk.org/atspi2) to gather accessible elements using assistive technology functionality. To use this backend, you must [enable accessibility](https://github.com/AlfredoSequeida/hints#system-requirements) as well as setup any [application specific requirements](https://github.com/AlfredoSequeida/hints/wiki/Help,-hints-doesn't-work-with-X-application)
-- `opencv` - Uses [OpenCV](https://opencv.org) to screenshot the active window and uses computer vision to find elements. Note that unlike the atspi backend, opencv cannot filter out what it gathers. This is why you might see an application crowded with hints (when previous backends fail to get hints). As such this should be used as a fallback backend towards the end of the array.
+- `atspi` - Uses [Atspi](https://docs.gtk.org/atspi2) to gather accessible elements using assistive technology functionality. To use this backend, you must [enable accessibility](https://github.com/AlfredoSequeida/hints#system-requirements) as well as setup any [application specific requirements](https://github.com/AlfredoSequeida/hints/wiki/Help,-hints-doesn't-work-with-X-application).
+- `opencv` - Uses [OpenCV](https://opencv.org) to screenshot the active window and uses computer vision to find elements. Note that unlike the atspi backend, opencv cannot filter out what it gathers. This is why you might see an application crowded with hints (when previous backends fail to get hints). As such, this should be used as a fallback backend towards the end of the array.
 
 ## Atspi Backend
 ```json
