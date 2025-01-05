@@ -81,7 +81,7 @@ input 9011:26214:ydotoold_virtual_device {
 
 ## Setup keyboard shortcuts
 
-[Follow the i3 guide but add the changes to your sway config](https://github.com/AlfredoSequeida/hints/wiki/Window-Manager-Desktop-Environment-Setup-Guide#i3)
+[Follow the i3 guide but add the changes to your sway config](#setup-keyboard-shortcuts-1)
 
 ## Configuring Gaps
 
