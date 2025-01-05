@@ -92,7 +92,7 @@ match wayland_wm:
     case "sway":
         from hints.window_systems.sway import Sway as window_system
     case "the_new_window_system_name":
-        from hints.window_systems.sway import TheNewWindowSystemName as window_system
+        from hints.window_systems.the_new_window_system_name import TheNewWindowSystemName as window_system
 ```
 
 # Window System Development Tips
