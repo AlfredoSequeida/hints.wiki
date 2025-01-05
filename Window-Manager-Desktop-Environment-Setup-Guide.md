@@ -36,7 +36,7 @@ Hints are only drawn for the currently focused window. So make using hints easy,
 
 ### Enable and Start Ydotool
 
-[See this](x11-general)
+[See this](#x11-general)
 
 ### Disable mouse acceleration for the virtual Ydotool device
 
