@@ -19,7 +19,7 @@ For a compositor to be supported the following must be true:
 
 ## Implement the required class and methods
 
-To support a Wayland compositor, a new class needs to be created in `hints/window_systems`. A template is provided below as a starting point. To see an example implementation of a WindowSystem, take a look at the [Sway WindowSystem Class](https://github.com/AlfredoSequeida/hints/blob/hints/window_systems/sway.py)
+To support a Wayland compositor, a new class needs to be created in `hints/window_systems`. A template is provided below as a starting point. To see an example implementation of a WindowSystem, take a look at the [Sway WindowSystem Class](https://github.com/AlfredoSequeida/hints/blob/main/hints/window_systems/sway.py)
 
 ```py
 """[WindowSystemName] window system."""
