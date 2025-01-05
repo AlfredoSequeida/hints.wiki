@@ -19,7 +19,7 @@ For a compositor to be supported the following must be true:
 
 ## Implement the required class and methods
 
-To support a Wayland compositor, a new class needs to be created in `hints/window_systems`. A template is provided below as a starting point. To see an example implementation of a WindowSystem, take a look at the [Sway WindowSystem Class](https://github.com/AlfredoSequeida/hints/blob/wayland/sway/hints/window_systems/sway.py)
+To support a Wayland compositor, a new class needs to be created in `hints/window_systems`. A template is provided below as a starting point. To see an example implementation of a WindowSystem, take a look at the [Sway WindowSystem Class](https://github.com/AlfredoSequeida/hints/blob/hints/window_systems/sway.py)
 
 ```py
 """[WindowSystemName] window system."""
@@ -73,7 +73,7 @@ class TheNewWindowSystemName(WindowSystem):
 
 ## Register the WindowSystem
 
-Register the WindowSystem by adding it to [this set](https://github.com/AlfredoSequeida/hints/blob/ac0e46800a601d01d561c5d23559fb8795a27d34/hints/hints.py#L254). This name must match the process name of the window manager.
+Register the WindowSystem by adding it to [this set](https://github.com/AlfredoSequeida/hints/blob/eb806bc47e29995ed31be931236bc4ed5c994b81/hints/hints.py#L254). This name must match the process name of the window manager.
 
 For example:
 
@@ -81,7 +81,7 @@ For example:
 supported_wayland_wms = {"sway", "the_new_window_system_name"}
 ```
 
-Then add a matching case [here](https://github.com/AlfredoSequeida/hints/blob/ac0e46800a601d01d561c5d23559fb8795a27d34/hints/hints.py#L274)
+Then add a matching case [here](https://github.com/AlfredoSequeida/hints/blob/eb806bc47e29995ed31be931236bc4ed5c994b81/hints/hints.py#L274)
 
 For example:
 
@@ -113,7 +113,7 @@ class Sway(WindowSystem):
 
 ## Special circumstances
 
-The hope is that the code written will support all compositors as they are implemented. However, because compositors are all different, sometimes special cases might need to be made. This will require some exploration of the code base, but the Sway implementation can be used as an example. For example consider the special case [here](https://github.com/AlfredoSequeida/hints/blob/ac0e46800a601d01d561c5d23559fb8795a27d34/hints/hints.py#L200)
+The hope is that the code written will support all compositors as they are implemented. However, because compositors are all different, sometimes special cases might need to be made. This will require some exploration of the code base, but the Sway implementation can be used as an example. For example consider the special case [here](https://github.com/AlfredoSequeida/hints/blob/eb806bc47e29995ed31be931236bc4ed5c994b81/hints/hints.py#L200)
 
 ```py
 match window_system.window_system_name:
