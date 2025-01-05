@@ -87,9 +87,9 @@ input 9011:26214:ydotoold_virtual_device {
 
 ## Configuring Gaps
 
-The sway implementation uses `swaymsg` to get window positions. Unfortunately, the output of `swaymsg` does not take gaps into account when returning the position of windows. So if you have gaps, you will notice that hints are off set.
+The sway implementation uses `swaymsg` to get window positions. Unfortunately, the output of `swaymsg` does not take gaps into account when returning the position of windows. So if you have gaps, you will notice that hints are offset.
 
-To correct this offset you can use the `overlay_x_offset` and `overlay_y_offset` options to offset the x and y positions of the overlay window (the window displays hints over other windows). To you use these values, add them to your [hints config](https://github.com/AlfredoSequeida/hints/wiki/Configuration-guide):
+To correct this offset you can use the `overlay_x_offset` and `overlay_y_offset` options to offset the x and y positions of the overlay window (the window that displays hints over other windows). To use these values, add them to your [hints config](https://github.com/AlfredoSequeida/hints/wiki/Configuration-guide):
 
 ```json
 { "overlay_x_offset": 0, "overlay_y_offset": 30 }
