@@ -1,5 +1,3 @@
-**Note this is work in progress and only applies to the [wayland/sway](https://github.com/AlfredoSequeida/hints/tree/wayland/sway) branch.**
-
 # Overview
 
 Hints works on both X11 and Wayland. On X11 Hint uses a single implementation that leverages [libwnck](https://gitlab.gnome.org/GNOME/libwnck) to get information about the windows on which hints are drawn on. However, on the Wayland side, clients (Wayland applications) are by design not allowed to position themselves or know the position of other clients. This makes it difficult/impossible to write a single implementation that works across all Wayland Compositors. Because of this, the design decision was made to implement the required functions for a Wayland Compositor individually.
