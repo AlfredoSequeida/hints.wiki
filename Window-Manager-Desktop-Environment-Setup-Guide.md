@@ -1,6 +1,6 @@
 **Note this is work in progress and only applies to the [wayland/sway](https://github.com/AlfredoSequeida/hints/tree/wayland/sway) branch.**
 
-On Linux we have a lot of different window managers and desktop environments, which is great for choice, but can make setting up hints a little difficult to newcomers. The goal of this page is to give you a guide that is specific to your window manager or desktop environment so that you can get setup as quickly as possible. Start with the [README](https://github.com/AlfredoSequeida/hints/) for install instructions and then look at [X11 (General)](<#x11-(general)>) or [Wayland (General)](<#wayland-(general)>) followed by the guide specific to your window system if one is available below.
+On Linux we have a lot of different window managers and desktop environments, which is great for choice, but can make setting up hints a little difficult to newcomers. The goal of this page is to give you a guide that is specific to your window manager or desktop environment so that you can get setup as quickly as possible. Start with the [README](https://github.com/AlfredoSequeida/hints/) for install instructions and then look at [X11 (General)](#x11-general) or [Wayland (General)](#wayland-general) followed by the guide specific to your window system if one is available below.
 
 # X11 (General)
 
@@ -36,7 +36,7 @@ Hints are only drawn for the currently focused window. So make using hints easy,
 
 ### Enable and Start Ydotool
 
-[See this](<#x11-(general)>)
+[See this](x11-general)
 
 ### Disable mouse acceleration for the virtual Ydotool device
 
@@ -83,7 +83,7 @@ input 9011:26214:ydotoold_virtual_device {
 
 ## Setup keyboard shortcuts
 
-[Follow the i3 guide but add the changes to your sway config](i3#setup-keyboard-shortcuts)
+[Follow the i3 guide but add the changes to your sway config](https://github.com/AlfredoSequeida/hints/wiki/Window-Manager-Desktop-Environment-Setup-Guide#i3)
 
 ## Configuring Gaps
 
