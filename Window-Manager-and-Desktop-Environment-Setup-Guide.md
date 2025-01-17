@@ -32,7 +32,7 @@ or if your ydotool service is called `ydotoold`:
 systemctl --user status ydotoold.service
 ```
 
-You should see a like like the following which indicates the service is running.
+In the output, you should see a line like the following which indicates the service is running:
 
 ```
 Active: active (running) since Thu 2025-01-16 19:55:47 PST; 2s ago
