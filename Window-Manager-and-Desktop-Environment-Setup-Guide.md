@@ -111,6 +111,14 @@ input 9011:26214:ydotoold_virtual_device {
 }
 ```
 
+Note, this is the name that has been seen across different sway installations for the ydotool virtual mouse device. However, if this does not work for you, you can check if the name of the ydotool virtual mouse device is different for you by running:
+
+```
+swaymsg -t get_inputs
+```
+
+and finding the name of the virtual mouse device in the list.
+
 ## Setup keyboard shortcuts
 
 [Follow the i3 guide but add the changes to your sway config](#setup-keyboard-shortcuts-1)
