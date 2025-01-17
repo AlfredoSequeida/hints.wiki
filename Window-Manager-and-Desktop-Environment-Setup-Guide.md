@@ -65,6 +65,20 @@ bindsym $mod+i exec hints
 bindsym $mod+y exec hints --mode scroll
 ```
 
+Depending on how your PATH is setup, you might need to provide the full path to the hints binary. If the above does not work for you try this:
+
+Get the full path to hints: 
+```
+whereis hints
+``` 
+
+Then use that path to setup your keybind:
+
+```
+bindsym $mod+i exec /full/path/to/hints
+bindsym $mod+y exec /full/path/to/hints --mode scroll
+```
+
 # Sway
 
 ## Setup Ydotool
