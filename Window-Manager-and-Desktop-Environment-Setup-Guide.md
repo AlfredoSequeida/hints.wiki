@@ -20,6 +20,24 @@ systemctl --user enable ydotoold.service
 systemctl --user start ydotoold.service
 ```
 
+You can check the status of the service with:
+
+```
+systemctl --user status ydotool.service
+```
+
+or if your ydotool service is called `ydotoold`:
+
+```
+systemctl --user status ydotoold.service
+```
+
+You should see a like like the following which indicates the service is running.
+
+```
+Active: active (running) since Thu 2025-01-16 19:55:47 PST; 2s ago
+```
+
 ### Disable mouse acceleration for the virtual Ydotool device
 
 In order for the absolute mouse position coordinates to work reliably with ydotool, mouse acceleration for the ydoool virtual service needs to be disabled. This is window system specific.
