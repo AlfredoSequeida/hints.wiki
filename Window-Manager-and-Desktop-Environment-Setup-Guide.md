@@ -134,3 +134,37 @@ To correct this offset you can use the `overlay_x_offset` and `overlay_y_offset`
 ```
 
 You might not need to use both x and y offsets, but both options exist for flexibility.
+
+# Hyprland
+
+## Setup Ydotool
+
+### Disable mouse acceleration for the virtual Ydotool device
+
+Use `hyperctl devices` to find the name of the ydotool virtual device under the `mice` section of the output. You should see something like this:
+
+```
+mice:
+	Mouse at 56491614d1a0:
+		ydotoold-virtual-device-1
+			default speed: 0.000001
+```
+
+Then using the device name, add the following rule to your hyprland config:
+
+```
+device {
+	name = ydotoold-virtual-device-1
+	accel_profile = flat
+}
+```
+
+## Setup keyboard shortcuts
+
+Add the following to your hyprland config.
+
+```
+bind = SUPER, I, exec, hints
+bind = SUPER, Y, exec, hints --mode scroll
+```
+
