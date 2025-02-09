@@ -292,12 +292,12 @@ To change the rules for all applications override the `default` match rule in yo
 ## OpenCV Backend
 
 The opencv backend has some options to control the number of hints you get on your screen. These options are as follow:
-- kernel_size: This is the option you will want to use the most to change the number of hints you get. This is a positive integer that controls the size of the Kernel used for [edge dilation](https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html). Essentially, it controls how thick edges are. So a larger number will lead to thicker edges increasing the possibility of elements joining together and giving you less hints. A smaller number will lead to thinner edges causing elements to separate more and giving you more hints. Here is a table to example the same thing with less words:
+- kernel_size: This is the option you will want to use the most to change the number of hints you get. This is a positive integer that controls the size of the Kernel used for [edge dilation](https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html). Essentially, it controls how thick edges are. So a larger number will lead to thicker edges increasing the possibility of elements joining together and giving you less hints. A smaller number will lead to thinner edges causing elements to separate more and giving you more hints. Here is a table to explain the same thing with less words:
 
 | Kernel Number | Elements Are            | Number of Hints |
 | ------------- | ----------------------- | --------------- |
 | Larger        | grouped closer together | Less            |
-| Smaller       | further appart          | More            |
+| Smaller       | further apart           | More            |
  
 - canny_min_val: The min value for the ranges of acceptable edges in [Canny edge] detection(https://docs.opencv.org/3.4/da/d22/tutorial_py_canny.html)
 - canny_max_val: The max value for the ranges of acceptable edges in [Canny edge] detection(https://docs.opencv.org/3.4/da/d22/tutorial_py_canny.html)
