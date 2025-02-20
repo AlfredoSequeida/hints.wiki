@@ -39,13 +39,13 @@ In the output, you should see a line like the following which indicates the serv
 Active: active (running) since Thu 2025-01-16 19:55:47 PST; 2s ago
 ```
 
-if you don't want to use the service, you can also run `hints-mouse` directly: 
+if you don't want to use the service, you can also run `hintsd` directly: 
 
 ```bash
-hints-mouse
+hintsd
 ```
 
-You will not see any output when hints-mouse starts, it's just a long running program.
+You will not see any output when hintsd starts, it's just a long running program.
 
 ## Setup a keyboard shortcuts
 
