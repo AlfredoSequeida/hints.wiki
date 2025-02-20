@@ -4,7 +4,7 @@ On Linux we have a lot of different window managers and desktop environments, wh
 
 ## Setup hintsd
 
-Hints comes with a daemon used to perform mouse actions. Without starting the daemon, you won't be able to perform mouse actions.
+Hints comes with a daemon used to perform mouse actions. Without starting the daemon, you won't be able to perform mouse actions. The daemon creates custom uniput devices so your user will need to have the proper permissions to read and write to those devices. The guide below shows you how to do that. 
 
 Add your user to the input group:
 ```bash
