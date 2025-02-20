@@ -2,34 +2,35 @@ On Linux we have a lot of different window managers and desktop environments, wh
 
 # X11 (General)
 
-## Setup Ydotool
+## Setup hintsd
 
-### Enable and Start Ydotool
+Hints comes with a daemon used to perform mouse actions. Without starting the daemon, you won't be able to perform mouse actions.
 
-Enable the ydotool service so that it starts on boot and start the service for the current session:
-
-```
-systemctl --user enable ydotool.service
-systemctl --user start ydotool.service
+Add your user to the input group:
+```bash
+sudo usermod -a -G input $USER
 ```
 
-Note, on some installations of ydotool, the service might be called `ydotoold.service`, so if the above does not work, try this:
+Create a udev rule to allow users in the input group to read and write uinput devices by creating a file: `/etc/udev/rules.d/80-hints.rules` with the following:
+```bash
+KERNEL=="uinput", GROUP="input", MODE:="0660"
+```
+
+Then reboot.
+
+### Enable and Start hintsd
+
+Enable the hitsd service so that it starts on boot and start the service for the current session:
 
 ```
-systemctl --user enable ydotoold.service
-systemctl --user start ydotoold.service
+systemctl --user enable hintsd
+systemctl --user start hintsd
 ```
 
 You can check the status of the service with:
 
 ```
-systemctl --user status ydotool.service
-```
-
-or if your ydotool service is called `ydotoold`:
-
-```
-systemctl --user status ydotoold.service
+systemctl --user status hintsd
 ```
 
 In the output, you should see a line like the following which indicates the service is running:
@@ -38,9 +39,13 @@ In the output, you should see a line like the following which indicates the serv
 Active: active (running) since Thu 2025-01-16 19:55:47 PST; 2s ago
 ```
 
-### Disable mouse acceleration for the virtual Ydotool device
+if you don't want to use the service, you can also run `hints-mouse` directly: 
 
-In order for the absolute mouse position coordinates to work reliably with ydotool, mouse acceleration for the ydoool virtual service needs to be disabled. This is window system specific.
+```bash
+hints-mouse
+```
+
+You will not see any output when hints-mouse starts, it's just a long running program.
 
 ## Setup a keyboard shortcuts
 
@@ -48,15 +53,13 @@ Hints are only drawn for the currently focused window. So make using hints easy,
 
 # Wayland (General)
 
-## Setup Ydotool
-
-### Enable and Start Ydotool
+## Setup hintsd 
 
 [See this](#x11-general)
 
-### Disable mouse acceleration for the virtual Ydotool device
+### Enable and Start hintsd
 
-In order for the absolute mouse position coordinates to work reliably with ydotool, mouse acceleration for the ydoool virtual service needs to be disabled. This is window system specific.
+[See this](#x11-general)
 
 ## Setup keyboard shortcuts
 
@@ -64,15 +67,9 @@ Hints are only drawn for the currently focused window. So make using hints easy,
 
 # i3
 
-## Setup Ydotool
+## Setup hintsd
 
-### Disable mouse acceleration for the virtual Ydotool device
-
-Add the following to your i3 config
-
-```
-exec_always for id in $(xinput list | grep "ydotool.*pointer" | cut -d '=' -f 2 | cut -f 1); do xinput --set-prop $id 'libinput Accel Profile Enabled' 0, 1; done
-```
+[See this](#x11-general)
 
 ## Setup keyboard shortcuts
 
@@ -99,25 +96,9 @@ bindsym $mod+y exec /full/path/to/hints --mode scroll
 
 # Sway
 
-## Setup Ydotool
+## Setup hintsd
 
-### Disable mouse acceleration for the virtual Ydotool device
-
-Add the following to your sway config
-
-```
-input 9011:26214:ydotoold_virtual_device {
-    accel_profile "flat"
-}
-```
-
-Note, this is the name that has been seen across different sway installations for the ydotool virtual mouse device. However, if this does not work for you, you can check if the name of the ydotool virtual mouse device is different for you by running:
-
-```
-swaymsg -t get_inputs
-```
-
-and finding the name of the virtual mouse device in the list.
+[See this](#x11-general)
 
 ## Setup keyboard shortcuts
 
@@ -137,27 +118,9 @@ You might not need to use both x and y offsets, but both options exist for flexi
 
 # Hyprland
 
-## Setup Ydotool
+## Setup hintsd
 
-### Disable mouse acceleration for the virtual Ydotool device
-
-Use `hyperctl devices` to find the name of the ydotool virtual device under the `mice` section of the output. You should see something like this:
-
-```
-mice:
-	Mouse at 56491614d1a0:
-		ydotoold-virtual-device-1
-			default speed: 0.000001
-```
-
-Then using the device name, add the following rule to your hyprland config:
-
-```
-device {
-	name = ydotoold-virtual-device-1
-	accel_profile = flat
-}
-```
+[See this](#x11-general)
 
 ## Setup keyboard shortcuts
 
@@ -167,4 +130,3 @@ Add the following to your hyprland config.
 bind = SUPER, I, exec, hints
 bind = SUPER, Y, exec, hints --mode scroll
 ```
-
