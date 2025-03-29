@@ -23,6 +23,7 @@ Then reboot.
 Enable the hitsd service so that it starts on boot and start the service for the current session:
 
 ```
+systemctl --user daemon-reload
 systemctl --user enable hintsd
 systemctl --user start hintsd
 ```
