@@ -153,7 +153,7 @@ Because Gnome does not support the layer-shell protocol that hints uses to displ
 - In the new window that opens click on `Custom Shortcuts`.
 - Add a new keyboard shortcut by clicking on the `+` button.
 - In the new window that opens type `hints` in the `Name` field.
-- Type hints in the `Command` field.
+- Type `hints` in the `Command` field.
 - Click on the `Shortcut` button and press the keyboard combination you want to use. For example <kbd>Super</kbd>+<kbd>i</kbd>.
 - Click on the `Add` button.
 - Repeat the same steps to add a scroll key binding with the `Name` `hints_scroll`, the command `hints --mode scroll`, and a keyboard shortcut of your choice like <kbd>Super</kbd>+<kbd>y</kbd>
