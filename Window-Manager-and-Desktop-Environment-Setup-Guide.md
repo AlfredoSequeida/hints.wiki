@@ -131,3 +131,19 @@ Add the following to your hyprland config.
 bind = SUPER, I, exec, hints
 bind = SUPER, Y, exec, hints --mode scroll
 ```
+
+# Gnome (Wayland)
+
+## Setup hintsd
+
+[See this](#x11-general)
+
+## Setup the hints plugin
+
+Because Gnome does not support the layer-shell protocol that hints uses to display the overlay window in other Wayland compositors, a hints plugin has been developed (thanks to [@realh](https://github.com/realh)).
+
+- copy [hints@realh.co.uk](https://github.com/AlfredoSequeida/hints/tree/main/hints%40realh.co.uk` to `~/.local/share/gnome-shell/extensions/`.
+- logout and back in / restart your gnome shell session.
+- enable the plugin with `gnome-extensions enable hints@realh.co.uk`.
+
+## Setup keyboard shortcuts
