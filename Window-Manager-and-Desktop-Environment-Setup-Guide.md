@@ -1,3 +1,6 @@
+> [!NOTE]  
+> As of hints v.0.0.7, these steps are no longer relevant as the setup script will automate this process (with the exception of setting up keybindings). This information is kept here for manual debugging purposes. Read the Setup guide in the project's [README](https://github.com/AlfredoSequeida/hints#setup) before following this guide.
+
 On Linux we have a lot of different window managers and desktop environments, which is great for choice, but can make setting up hints a little difficult to newcomers. The goal of this page is to give you a guide that is specific to your window manager or desktop environment so that you can get setup as quickly as possible. Start with the [README](https://github.com/AlfredoSequeida/hints/) for install instructions and then look at [X11 (General)](#x11-general) or [Wayland (General)](#wayland-general) followed by the guide specific to your window system if one is available below.
 
 # X11 (General)
