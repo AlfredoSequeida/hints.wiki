@@ -332,3 +332,23 @@ or on a per application basis:
 ```
 
 [(see here to find out what the application name is)](#how-do-i-know-what-statesrolesattributes-to-use)
+
+### Preloading the OpenCV backend
+
+```json
+{
+  "backends": {
+    "opencv": {
+      "preload": false
+    }
+  }
+}
+```
+
+- `preload`: Whether the `hintsd` daemon should load the OpenCV backend (and its `cv2`/`numpy` dependencies) at startup. Defaults to `false`.
+
+OpenCV's dependencies are large and slow to import (roughly a second on a cold start). Because OpenCV is normally a fallback backend, hints loads it lazily — only the first time it is actually needed. In the long-running `hintsd` daemon, that means the very first OpenCV-backed hint of your session is slightly slower, after which it stays loaded and fast for the rest of the daemon's lifetime.
+
+If you rely on OpenCV as your primary backend (for example, your applications don't support accessibility), you can set `preload` to `true` so the daemon imports it at startup instead. The trade-off is that this adds the import cost to daemon startup and keeps those libraries resident in memory even if OpenCV is never used. If you only use OpenCV occasionally, leave this off — lazy loading already keeps it warm after first use.
+
+Note: `preload` is read once when `hintsd` starts, so changing it requires restarting the daemon (for example `systemctl --user restart hintsd`).
