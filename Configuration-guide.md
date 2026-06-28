@@ -25,7 +25,9 @@ To edit the style of a hint, edit the `hints` object. For example:
     "hint_background_r": 1,
     "hint_background_g": 1,
     "hint_background_b": 0.5,
-    "hint_background_a": 0.6
+    "hint_background_a": 0.6,
+    "hint_inactive_layer_opacity": 0.7,
+    "hint_overlap_margin": 0
   }
 }
 ```
@@ -49,6 +51,16 @@ All of the options are documented below.
 - `hint_background_g`: The amount of green the background color of a hint has (0-1).
 - `hint_background_b`: The amount of blue the background color of a hint has (0-1).
 - `hint_background_a`: The alpha/transparent amount to use for the hint background (0-1).
+- `hint_inactive_layer_opacity`: When overlapping hints are split into layers, this is the opacity multiplier (0-1) applied to hints that are not on the currently raised layer, so the raised layer stands out. A value of 1 means inactive layers are not dimmed at all. See [Overlapping hints (layers)](#overlapping-hints-layers).
+- `hint_overlap_margin`: Extra spacing (in pixels) added around each hint when deciding whether two hints overlap for layering. Increase this to treat hints that are close but not quite touching as overlapping (pushing them onto separate layers). See [Overlapping hints (layers)](#overlapping-hints-layers).
+
+# Overlapping hints (layers)
+
+Sometimes hints land on top of each other (for example, a container element and the elements inside it), making the hints underneath hard to read. To handle this, hints groups overlapping hints into *layers* such that no two hints in the same layer overlap. All hints stay on screen and remain typeable at all times; the layer that is currently raised is drawn at full opacity while the other layers are dimmed (controlled by `hint_inactive_layer_opacity`).
+
+Press the `layer_toggle_key` (<kbd>Space</kbd> by default) to cycle which layer is raised to the top. This only changes which hints are drawn on top — you can always type any hint's label, even one that is currently dimmed underneath another. When only one layer is needed (no hints overlap), pressing the key does nothing.
+
+The relevant options are `hint_inactive_layer_opacity` and `hint_overlap_margin` (see [Hint options](#hint-options)) and `layer_toggle_key` (see [Keys](#keys)).
 
 # Alphabet
 
@@ -121,6 +133,7 @@ For mouse navigation, the following options are available:
 ```json
 {
   "exit_key": 65307,
+  "layer_toggle_key": 32,
   "hover_modifier": 4,
   "grab_modifier": 8
 }
@@ -130,6 +143,7 @@ The key constants are available [here](https://docs.gtk.org/gdk3/flags.ModifierT
 The modifier values are available [here](https://docs.gtk.org/gdk3/flags.ModifierType.html).
 
 - `exit_key`: The key used to quit hints. This stops showing hints/moving the mouse/scrolling/etc. The default value is the <kbd>ESC</kbd> key.
+- `layer_toggle_key`: The key used to cycle through layers of overlapping hints, bringing each layer to the top in turn. The default value is the <kbd>Space</kbd> key. See [Overlapping hints (layers)](#overlapping-hints-layers).
 - `hover_modifier`: The modifier to use for hovering on a hint (without clicking). The default value is the <kbd>Ctrl</kbd> key.
 - `grab_modifier`: The modifier to use for grabbing an element on a hint. After the element has been grabbed, it can be moved with the values for `mouse_move_[left/right/up/down]`. See the [Mouse](#Mouse) configuration for more information. The default value is the <kbd>Alt</kbd> key.
 
