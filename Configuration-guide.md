@@ -90,6 +90,22 @@ With the default setting, this means that the keys on the left half of the keybo
 - then above the right home row: yiuiop
 - and finally, below the right home row: nm
 
+# Keyboard layouts
+
+If you use more than one keyboard layout, hints works no matter which one is active. For example, if you have English and Ukrainian configured, you can type hints and use the mouse move/scroll keys without switching back to English first.
+
+```json
+{
+  "match_keys_in_any_layout": true
+}
+```
+
+- `match_keys_in_any_layout`: When a key doesn't match anything in the active layout, look for a match in your other configured layouts. The active layout is always tried first. Set this to `false` to only use the active layout.
+
+The layout that has your `alphabet` characters must be one of the layouts configured on your system.
+
+If you use multiple Latin layouts, some additional keys can match. For example, with QWERTY active and Dvorak also configured, <kbd>c</kbd>, <kbd>v</kbd>, and <kbd>p</kbd> also scroll, because those keys are <kbd>j</kbd>, <kbd>k</kbd>, and <kbd>l</kbd> on Dvorak.
+
 # Mouse
 
 For mouse navigation, the following options are available:
