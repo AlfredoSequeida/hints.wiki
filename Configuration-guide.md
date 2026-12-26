@@ -159,9 +159,9 @@ For mouse navigation, the following options are available:
 - `mouse_move_pixel`: The amount of pixels to move when moving the mouse.
 - `mouse_move_pixel_sensitivity`: The amount of pixels to increase moving by after `mouse_move_rampup_time`. This helps move the mouse faster after `mouse_move_rampup_time` has been reached.
 - `mouse_move_rampup_time`: The amount of time (in seconds) to wait before increasing the pixels to move the mouse set by `mouse_move_pixel_sensitivity`.
-- `mouse_scroll_pixel`: The amount of pixels to scroll.
-- `mouse_scroll_pixel_sensitivity`: The amount of pixels to increase scrolling by after `mouse_scroll_rampup_time`. This helps scroll faster after `mouse_scoll_rampup_time` has been reached.
-- `mouse_scroll_rampup_time`: The amount of time (in seconds) to wait before increasing the pixels to scroll by.
+- `mouse_scroll_pixel`: The amount to scroll, in mouse wheel steps.
+- `mouse_scroll_pixel_sensitivity`: The amount of mouse wheel steps to increase scrolling by after `mouse_scroll_rampup_time`. This helps scroll faster after `mouse_scroll_rampup_time` has been reached.
+- `mouse_scroll_rampup_time`: The amount of time (in seconds) to wait before increasing the amount to scroll by.
 
 # Keys
 
