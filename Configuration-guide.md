@@ -1,6 +1,25 @@
-Hints comes with sensible defaults, meaning you don't have to configure anything to start using it, but gives you the ability to customize as you wish. The values shown in these configuration options are also the default values. The full default config can be found [here](https://github.com/AlfredoSequeida/hints/blob/main/hints/constants.py) assigned to the `DEFAULT_CONFIG` variable.
+hints comes with sensible defaults, so you don't have to configure anything to start using it. If you want to change something, create the file `~/.config/hints/config.json` and add **only the options you want to change**. Everything you leave out keeps its default value, and you'll keep getting improvements to those defaults when you update.
 
-To configure hints create a file in `/home/$USER/.config/hints/config.json`. This file follows JSON syntax.
+For example, this makes the hints larger and only uses letters from the home row:
+
+```json
+{
+  "hints": {
+    "hint_height": 40,
+    "hint_font_size": 20
+  },
+  "alphabet": "asdfghjkl"
+}
+```
+
+The sections below show each option with its default value, so you can copy just the lines you need. When you combine options from several sections:
+
+- Put them all inside one pair of outer `{ }`, as in the example.
+- Separate options with commas, but don't add one after the last option.
+
+Most changes apply the next time you open hints. Changes to the [mouse](#mouse) options and `preload` need a restart of the daemon: `systemctl --user restart hintsd`.
+
+All of the defaults are in [constants.py](https://github.com/AlfredoSequeida/hints/blob/main/hints/constants.py), under `DEFAULT_CONFIG`.
 
 # Hint options
 
@@ -17,15 +36,15 @@ To edit the style of a hint, edit the `hints` object. For example:
     "hint_font_g": 0,
     "hint_font_b": 0,
     "hint_font_a": 1,
-    "hint_pressed_font_r": 0.5,
-    "hint_pressed_font_g": 0.5,
-    "hint_pressed_font_b": 0.2,
+    "hint_pressed_font_r": 0.7,
+    "hint_pressed_font_g": 0.7,
+    "hint_pressed_font_b": 0.4,
     "hint_pressed_font_a": 1,
     "hint_upercase": true,
     "hint_background_r": 1,
     "hint_background_g": 1,
     "hint_background_b": 0.5,
-    "hint_background_a": 0.6,
+    "hint_background_a": 0.8,
     "hint_inactive_layer_opacity": 0.7,
     "hint_overlap_margin": 0
   }
@@ -163,6 +182,32 @@ The modifier values are available [here](https://docs.gtk.org/gdk3/flags.Modifie
 - `hover_modifier`: The modifier to use for hovering on a hint (without clicking). The default value is the <kbd>Ctrl</kbd> key.
 - `grab_modifier`: The modifier to use for grabbing an element on a hint. After the element has been grabbed, it can be moved with the values for `mouse_move_[left/right/up/down]`. See the [Mouse](#Mouse) configuration for more information. The default value is the <kbd>Alt</kbd> key.
 
+# Overlay position
+
+```json
+{
+  "overlay_x_offset": 0,
+  "overlay_y_offset": 0
+}
+```
+
+If the hints don't line up with the elements they belong to, you can use these options to move them.
+
+- `overlay_x_offset`: The amount of pixels to move the hints to the right. Use a negative number to move them to the left.
+- `overlay_y_offset`: The amount of pixels to move the hints down. Use a negative number to move them up.
+
+These options only change where the hints are drawn, not where the mouse clicks.
+
+# Window system
+
+```json
+{
+  "window_system": ""
+}
+```
+
+- `window_system`: The window system to use. By default, this is empty and hints detects it automatically. If hints picks the wrong one, you can set it to `x11`, `sway`, `hyprland`, `plasmashell`, `gnome-shell`, `niri`, or `mango`.
+
 # Backends
 
 Hints uses different backends to gather hints for GUI elements (buttons, text, images ,etc).
@@ -194,12 +239,12 @@ Below are descriptions of how the backends work:
     "atspi": {
       "application_rules": {
         "default": {
-          "states": [24, 25, 30],
+          "states": [24, 25],
           "states_match_type": 1,
           "attributes": {},
           "attributes_match_type": 1,
           "roles": [
-            39, 85, 25, 23, 34, 63, 31, 38, 121, 49, 55, 116, 83, 73, 123, 110,
+            39, 85, 25, 23, 34, 63, 31, 38, 121, 49, 55, 99, 116, 83, 73, 123, 110,
             20, 122
           ],
           "roles_match_type": 3
@@ -223,16 +268,8 @@ The Atspi backend can be configured to only gather hints for a specific combinat
     "atspi": {
       "application_rules": {
         "default": {
-          "states": [24, 25, 30],
-          "states_match_type": 1,
           "attributes": { "tag": "h1" },
-          "attributes_match_type": 3,
-          "roles": [],
-          "match_type": 1,
-          "attributes": {},
-          "attributes_match_type": 1,
-          "roles": [],
-          "roles_match_type": 1
+          "attributes_match_type": 3
         }
       }
     }
