@@ -139,6 +139,8 @@ For mouse navigation, the following options are available:
   "mouse_scroll_right": "l",
   "mouse_scroll_up": "k",
   "mouse_scroll_down": "j",
+  "mouse_repeat_delay": 0.15,
+  "mouse_repeat_interval": 0.04,
   "mouse_move_pixel": 10,
   "mouse_move_pixel_sensitivity": 10,
   "mouse_move_rampup_time": 0.5,
@@ -156,6 +158,8 @@ For mouse navigation, the following options are available:
 - `mouse_scroll_right`: Key used to scroll right in scroll mode.
 - `mouse_scroll_up`: Key used to scroll up in scroll mode.
 - `mouse_scroll_down`: Key used to scroll down in scroll mode.
+- `mouse_repeat_delay`: The amount of time (in seconds) to hold a move or scroll key before it repeats. A lower value makes the movement start sooner, but a slow tap may then count as more than one step.
+- `mouse_repeat_interval`: The amount of time (in seconds) between repeats while a move or scroll key is held. A lower value moves and scrolls faster.
 - `mouse_move_pixel`: The amount of pixels to move when moving the mouse.
 - `mouse_move_pixel_sensitivity`: The amount of pixels to increase moving by after `mouse_move_rampup_time`. This helps move the mouse faster after `mouse_move_rampup_time` has been reached.
 - `mouse_move_rampup_time`: The amount of time (in seconds) to wait before increasing the pixels to move the mouse set by `mouse_move_pixel_sensitivity`.
