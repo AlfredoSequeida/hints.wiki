@@ -12,7 +12,7 @@ For example, this makes the hints larger and only uses letters from the home row
 }
 ```
 
-The sections below show each option with its default value, so you can copy just the lines you need. When you combine options from several sections:
+The sections below show each option with its default value, so you can copy just the lines you need. The file uses the [JSON](https://www.json.org) format, so when you combine options from several sections, follow the usual JSON rules:
 
 - Put them all inside one pair of outer `{ }`, as in the example.
 - Separate options with commas, but don't add one after the last option.
